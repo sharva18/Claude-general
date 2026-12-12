@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JENN &amp; Larry's — Ice Cream Shoppe · Stratford, Ontario (concept demo)</title>
+<meta name="description" content="Soft serve, hand-spun shakes, ice cream cakes and famous peanut brittle on York Street by the Avon River in Stratford, Ontario. Since 2010.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Pacifico&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff7ea; --paper:#fffdf8; --cherry:#d6343f; --cherry-dk:#a8222c;
+    --mint:#9fd8c8; --mint-dk:#2f7f6c; --choc:#3b2219; --choc-soft:#6b4a3d;
+    --butter:#ffd98a; --line:#ecdcc4;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--choc);background:var(--cream);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* concept banner */
+  .demo-bar{background:var(--choc);color:var(--cream);font-size:13px;text-align:center;padding:7px 12px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,247,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Pacifico,cursive;font-size:26px;color:var(--cherry);text-decoration:none}
+  .links{display:flex;gap:26px;font-weight:500;font-size:15px}
+  .links a{text-decoration:none}
+  .links a:hover{color:var(--cherry)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--cherry);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,background .15s}
+  .btn:hover{background:var(--cherry-dk);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--choc);border:2px solid var(--choc)}
+  .btn.ghost:hover{background:var(--choc);color:var(--cream)}
+  .nav-call{padding:9px 16px;font-size:15px}
+  @media (max-width:760px){.links{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:70px 0 90px;
+    background:
+      radial-gradient(circle at 85% 20%, var(--butter) 0 120px, transparent 121px),
+      repeating-linear-gradient(90deg, var(--paper) 0 46px, #fde9e6 46px 92px);}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--mint);color:var(--choc);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(44px,7vw,82px);font-weight:800}
+  .hero h1 em{font-family:Pacifico,cursive;font-style:normal;font-weight:400;color:var(--cherry);font-size:.85em}
+  .hero p.lead{font-size:20px;margin:20px 0 30px;max-width:30ch;color:var(--choc-soft)}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .stars{margin-top:26px;font-size:15px;color:var(--choc-soft)}
+  .stars b{color:var(--choc)}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.cone{max-width:220px;margin:0 auto}
+    .hero{padding:44px 0 60px;background:repeating-linear-gradient(90deg, var(--paper) 0 46px, #fde9e6 46px 92px)}}
+
+  /* css-drawn soft serve cone */
+  .cone{position:relative;aspect-ratio:3/4;width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 24px 30px rgba(59,34,25,.18))}
+  .swirl{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:linear-gradient(180deg,#fffaf2,#f6e8d4)}
+  .s1{width:74%;height:22%;top:44%}
+  .s2{width:62%;height:20%;top:31%}
+  .s3{width:46%;height:18%;top:19%}
+  .s4{width:24%;height:15%;top:8%;border-radius:50% 50% 45% 45%}
+  .cone-body{position:absolute;left:18%;right:18%;top:58%;bottom:0;clip-path:polygon(0 0,100% 0,50% 100%);
+    background:
+      repeating-linear-gradient(45deg,transparent 0 14px,rgba(120,70,20,.35) 14px 17px),
+      repeating-linear-gradient(-45deg,transparent 0 14px,rgba(120,70,20,.35) 14px 17px),
+      #e9a855}
+  .sprinkle{position:absolute;width:12px;height:4px;border-radius:3px}
+  .badge{position:absolute;right:-6px;top:6%;width:104px;height:104px;border-radius:50%;background:var(--cherry);color:#fff;display:grid;place-items:center;text-align:center;font-family:Fraunces,serif;font-weight:800;font-size:15px;line-height:1.05;transform:rotate(12deg);box-shadow:0 0 0 6px var(--cream)}
+
+  section{padding:90px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 48px}
+  .sec-head h2{font-size:clamp(34px,4.5vw,50px)}
+  .sec-head p{color:var(--choc-soft);margin-top:12px;font-size:18px}
+  .kicker{font-family:Pacifico,cursive;color:var(--cherry);font-size:22px;display:block;margin-bottom:6px}
+
+  /* menu */
+  #menu{background:var(--paper)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){.menu-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.menu-grid{grid-template-columns:1fr}}
+  .card{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(59,34,25,.08)}
+  .card .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px;margin-bottom:16px}
+  .card h3{font-size:24px;margin-bottom:6px}
+  .card p{color:var(--choc-soft);font-size:16px}
+  .tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--choc)}
+  .tag.red{background:#fde0e2;color:var(--cherry-dk)}
+  .menu-note{text-align:center;margin-top:28px;color:var(--choc-soft);font-size:15px}
+
+  /* story */
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .story h2{font-size:clamp(34px,4.5vw,48px);margin-bottom:18px}
+  .story p{margin-bottom:16px;color:var(--choc-soft)}
+  .timeline{list-style:none;border-left:3px dashed var(--cherry);padding-left:26px}
+  .timeline li{position:relative;margin-bottom:28px}
+  .timeline li::before{content:"";position:absolute;left:-35px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--cherry);box-shadow:0 0 0 5px var(--cream)}
+  .timeline .yr{font-family:Fraunces,serif;font-weight:800;font-size:28px;color:var(--cherry)}
+  .timeline .what{font-weight:500}
+  @media (max-width:860px){.story .wrap{grid-template-columns:1fr}}
+
+  /* festival strip */
+  .strip{background:var(--choc);color:var(--cream);padding:56px 0}
+  .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .strip h2{font-size:clamp(28px,3.6vw,40px);max-width:20ch}
+  .strip h2 em{font-family:Pacifico,cursive;font-style:normal;font-weight:400;color:var(--butter)}
+  .strip p{color:#e8d6c6;max-width:44ch;margin-top:10px}
+  .strip .btn{background:var(--butter);color:var(--choc)}
+  .strip .btn:hover{background:#ffcd5c}
+
+  /* cake order */
+  #cakes{background:linear-gradient(180deg,var(--cream),#fdeee7)}
+  .order{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .order-info h2{font-size:clamp(34px,4.5vw,48px);margin-bottom:16px}
+  .order-info p{color:var(--choc-soft);margin-bottom:14px}
+  .order-info ul{list-style:none;margin-top:18px}
+  .order-info li{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 20px 40px rgba(59,34,25,.06)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--choc)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cherry)}
+  form .btn{margin-top:20px;width:100%;justify-content:center}
+  .fine{font-size:13px;color:var(--choc-soft);margin-top:10px;text-align:center}
+  .thanks{display:none;text-align:center;padding:30px 10px}
+  .thanks h3{font-size:30px;margin-bottom:8px}
+  @media (max-width:860px){.order{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+  /* visit */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .vbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  .vbox h3{font-size:22px;margin-bottom:12px}
+  .hours{width:100%;border-collapse:collapse;font-size:16px}
+  .hours td{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .hours td:last-child{text-align:right;font-weight:500}
+  .hours tr.today td{color:var(--cherry);font-weight:700}
+  .season{font-size:13px;color:var(--choc-soft);margin-top:10px}
+  .map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-top:20px;height:320px}
+  .map iframe{width:100%;height:100%;border:0}
+  @media (max-width:860px){.visit-grid{grid-template-columns:1fr}}
+
+  /* reviews */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .q{background:var(--paper);border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+  .q .st{color:var(--cherry);letter-spacing:2px}
+  .q p{font-family:Fraunces,serif;font-size:19px;margin:10px 0}
+  .q small{color:var(--choc-soft)}
+
+  footer{background:var(--choc);color:#e8d6c6;padding:46px 0;font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .logo{color:var(--butter)}
+
+  /* mobile sticky call bar */
+  .callbar{display:none}
+  @media (max-width:760px){
+    .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px;gap:10px}
+    .callbar a{flex:1;justify-content:center}
+    body{padding-bottom:72px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Concept preview — an unofficial website mock-up made to show the owners of JENN &amp; Larry's. Not affiliated.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">JENN &amp; Larry's</a>
+    <div class="links">
+      <a href="#menu">Menu</a>
+      <a href="#story">Our story</a>
+      <a href="#cakes">Ice cream cakes</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="btn nav-call" href="tel:+15195084949">📞 Call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">York Street · by the Avon River</span>
+      <h1>Stratford's <em>happiest</em> stop since 2010.</h1>
+      <p class="lead">Soft serve, hand-spun shakes, ice cream cakes and the brittle locals have been buying since 1999.</p>
+      <div class="ctas">
+        <a class="btn" href="#cakes">Order an ice cream cake</a>
+        <a class="btn ghost" href="#visit">Hours &amp; directions</a>
+      </div>
+      <div class="stars">★★★★★ <b>4.6</b> from <b>470+ Google reviews</b></div>
+    </div>
+    <div class="cone" aria-hidden="true">
+      <div class="swirl s1"></div><div class="swirl s2"></div><div class="swirl s3"></div><div class="swirl s4"></div>
+      <div class="cone-body"></div>
+      <span class="sprinkle" style="top:30%;left:36%;background:var(--cherry);transform:rotate(30deg)"></span>
+      <span class="sprinkle" style="top:40%;left:60%;background:var(--mint-dk);transform:rotate(-20deg)"></span>
+      <span class="sprinkle" style="top:22%;left:52%;background:#f3a7c0;transform:rotate(70deg)"></span>
+      <span class="sprinkle" style="top:50%;left:30%;background:var(--butter);transform:rotate(-50deg)"></span>
+      <span class="sprinkle" style="top:47%;left:66%;background:var(--cherry);transform:rotate(15deg)"></span>
+      <div class="badge">Since<br>2010</div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">The menu</span>
+      <h2>Swirled, spun &amp; snapped fresh</h2>
+      <p>Something for every walk along the river, from a kid-sized cone to a full celebration cake.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="card"><div class="ico" style="background:#fde0e2">🍦</div><h3>Soft serve</h3><p>A wide selection of flavours and dips, in a cup or cone.</p><span class="tag red">Most popular</span></div>
+      <div class="card"><div class="ico" style="background:#f3e2d3">🥤</div><h3>Hand-spun shakes</h3><p>Larry's way: thick, cold and spun to order, the drive-in classic.</p><span class="tag">Family recipe</span></div>
+      <div class="card"><div class="ico" style="background:#dff2ec">🌱</div><h3>Vegan soft serve</h3><p>Creamy coconut-based soft serve, so everyone in the group gets a cone.</p><span class="tag">Dairy-free</span></div>
+      <div class="card"><div class="ico" style="background:#fff0c9">🥜</div><h3>Peanut brittle</h3><p>Jenn's famous brittle, made in Stratford since 1999. A take-home favourite.</p><span class="tag">Great gift</span></div>
+      <div class="card"><div class="ico" style="background:#fde0e2">🎂</div><h3>Ice cream cakes</h3><p>Birthdays, anniversaries, opening nights. Order ahead and we'll have it ready.</p><span class="tag red">Pre-order</span></div>
+      <div class="card"><div class="ico" style="background:#e6eefc">🫧</div><h3>Floats &amp; frozen yogurt</h3><p>Old-school floats and organic frozen yogurt for a lighter treat.</p><span class="tag">Classic</span></div>
+    </div>
+    <p class="menu-note">Flavours rotate with the season. Ask what's new at the window.</p>
+  </div>
+</section>
+
+<section id="story" class="story">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Our story</span>
+      <h2>A family recipe, a riverside window</h2>
+      <p>Jenn's dad, Larry, was famous for the hand-spun chocolate shakes he made at his drive-in in the '60s and '70s. Jenn carried that love of a good treat into her own kitchen, first with a peanut brittle business that soon had a reputation across Stratford.</p>
+      <p>In 2010, the two ideas met on York Street: a little ice cream shoppe by the Avon River, named for both of them. Fifteen years later it's still a stop for locals, theatre-goers and anyone who's earned a cone.</p>
+    </div>
+    <ul class="timeline">
+      <li><div class="yr">1960s</div><div class="what">Larry's drive-in shakes become a local legend</div></li>
+      <li><div class="yr">1999</div><div class="what">Jenn starts making her peanut brittle</div></li>
+      <li><div class="yr">2010</div><div class="what">JENN &amp; Larry's opens on York Street</div></li>
+      <li><div class="yr">2025</div><div class="what">15 years of scoops, celebrated with the community</div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div>
+      <h2>Seeing a show? Grab a <em>cone</em> on the way.</h2>
+      <p>We're on York Street by the river, an easy stroll from downtown and the theatres. It's the perfect intermission-length treat during the 2027 festival season.</p>
+    </div>
+    <a class="btn" href="#visit">Get directions</a>
+  </div>
+</div>
+
+<section id="cakes">
+  <div class="wrap order">
+    <div class="order-info">
+      <span class="kicker">Celebrations</span>
+      <h2>Order an ice cream cake</h2>
+      <p>Tell us the date, size and flavour, and we'll call to confirm the details and your pickup time.</p>
+      <ul>
+        <li>🎉 Birthdays, showers and opening nights</li>
+        <li>✍️ Custom message on top</li>
+        <li>🌱 Ask us about dairy-free options</li>
+        <li>⏰ Please order at least 48 hours ahead</li>
+      </ul>
+    </div>
+    <form id="cakeForm">
+      <div id="formBody">
+        <div class="row">
+          <div><label for="n">Your name</label><input id="n" required placeholder="Jane Smith"></div>
+          <div><label for="p">Phone</label><input id="p" type="tel" required placeholder="519-555-0123"></div>
+        </div>
+        <div class="row">
+          <div><label for="d">Pickup date</label><input id="d" type="date" required></div>
+          <div><label for="s">Size</label>
+            <select id="s"><option>Small (serves 6–8)</option><option>Medium (serves 10–12)</option><option>Large (serves 16–20)</option></select></div>
+        </div>
+        <label for="f">Flavour</label>
+        <select id="f"><option>Vanilla &amp; chocolate swirl</option><option>Chocolate</option><option>Vanilla</option><option>Dairy-free (coconut)</option><option>Not sure, help me choose</option></select>
+        <label for="m">Message on the cake (optional)</label>
+        <textarea id="m" rows="2" placeholder="Happy 40th, Sam!"></textarea>
+        <button class="btn" type="submit">Send cake request</button>
+        <p class="fine">This is a request, not a final order. We'll call you to confirm.</p>
+      </div>
+      <div class="thanks" id="thanks">
+        <h3>Thank you! 🎂</h3>
+        <p>We've got your request and will call you to confirm.<br><small>(Demo: no message was actually sent.)</small></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Kind words</span><h2>470+ reviews and counting</h2></div>
+    <div class="quotes">
+      <div class="q"><div class="st">★★★★★</div><p>"[Your best Google review goes here.]"</p><small>Google review</small></div>
+      <div class="q"><div class="st">★★★★★</div><p>"[A second favourite review, with the owners' permission.]"</p><small>Google review</small></div>
+      <div class="q"><div class="st">★★★★★</div><p>"[A third, ideally one mentioning the brittle or the vegan soft serve.]"</p><small>Google review</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Come by</span><h2>Find us by the river</h2></div>
+    <div class="visit-grid">
+      <div class="vbox">
+        <h3>📍 Address</h3>
+        <p>49 York Street<br>Stratford, ON N5A 1A1</p>
+        <p style="margin-top:14px"><a class="btn ghost" style="padding:9px 16px;font-size:15px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=JENN+%26+Larry%27s+49+York+St+Stratford+ON">Open in Maps</a></p>
+      </div>
+      <div class="vbox">
+        <h3>🕒 Hours</h3>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>12 – 8 pm</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>12 – 8 pm</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>12 – 9 pm</td></tr>
+          <tr data-d="5"><td>Friday</td><td>12 – 9 pm</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>12 – 9 pm</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>12 – 8 pm</td></tr>
+        </table>
+        <p class="season">Sample hours. Seasonal hours to be confirmed with the shop.</p>
+      </div>
+      <div class="vbox">
+        <h3>📞 Call ahead</h3>
+        <p>Cake orders, big groups or flavour questions:</p>
+        <p style="font-family:Fraunces,serif;font-size:26px;font-weight:800;margin:10px 0"><a href="tel:+15195084949" style="text-decoration:none">(519) 508-4949</a></p>
+        <p style="font-size:15px;color:var(--choc-soft)">Follow us for daily flavours: [Instagram / Facebook link]</p>
+      </div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Map to JENN & Larry's" src="https://www.openstreetmap.org/export/embed.html?bbox=-80.9879%2C43.3697%2C-80.9779%2C43.3738&layer=mapnik&marker=43.37174%2C-80.98294"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">JENN &amp; Larry's</span><br>Ice cream shoppe · Stratford, Ontario · Since 2010</div>
+    <div>49 York St, Stratford ON · (519) 508-4949</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn" href="tel:+15195084949">📞 Call</a>
+  <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=49+York+St+Stratford+ON">Directions</a>
+</div>
+
+<script>
+  // highlight today's hours
+  const d = new Date().getDay();
+  const row = document.querySelector(`#hours tr[data-d="${d}"]`);
+  if (row) row.classList.add('today');
+  // min pickup date = 2 days out
+  const min = new Date(Date.now() + 2*864e5).toISOString().slice(0,10);
+  document.getElementById('d').min = min;
+  // demo form
+  document.getElementById('cakeForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('formBody').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  });
+</script>
+</body>
+</html>
