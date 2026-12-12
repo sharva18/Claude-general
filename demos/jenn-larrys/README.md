@@ -11,7 +11,7 @@ This is a one-page site for **JENN & Larry's Ice Cream Shoppe**, 49 York St, Str
 | Hours | One third-party listing | **Placeholder**: confirm |
 | Cake sizes and flavours | Invented | **Placeholder**: get real options and prices |
 | Reviews | – | **Placeholder**: use real ones with permission |
-| Photos | None (CSS illustration) | Swap in the owners' own photos |
+| Photos | AI-generated in Canva (see below) | **Stand-ins.** Replace with real shop photos before launch |
 | Cake form | Demo only, sends nothing | Wire to email or a form service on launch |
 
 The dark "concept preview" banner at the top must stay until they're a paying client.
@@ -34,3 +34,25 @@ These are starting assumptions. Adjust them after your first few conversations.
 3. Connect the cake form (Formspree or Netlify Forms) to their email.
 4. Add the website link to their Google Maps listing.
 5. Remove the concept banner.
+
+## Photos (Canva, AI-generated)
+The site expects four files in `img/`. Download each one at full size from Canva (open the link, then **Download**), rename it and drop it in:
+
+| File | Canva link | Size |
+|---|---|---|
+| `img/hero.jpg` | https://www.canva.com/M/MAHdgcxQTl4 | 2720×1536 |
+| `img/shake.jpg` | https://www.canva.com/M/MAHdgchggyk | 2048×2048 |
+| `img/cake.jpg` | https://www.canva.com/M/MAHdgf75L_o | 2048×2048 |
+| `img/brittle.jpg` | https://www.canva.com/M/MAHdgVH9jIk | 2048×2048 |
+
+Until the files are there, the page falls back to the drawn cone and hides the photo slots.
+
+**Be upfront:** these are AI stand-ins, not the shop's real products. Tell the owner that, and swap in real photos when you build the paid version.
+
+## Leave-behind flyer (Canva)
+Letter-size flyer for your web design service, to hand to owners after a pitch:
+https://canva.link/eq7xac3y5bgpr21
+
+Before printing:
+1. Replace `[Your name] · [phone] · [email]`.
+2. **Replace the QR code.** The one in the design is decorative and doesn't scan. Make a real one, for example with Canva's QR code app, pointing to your hosted demo or contact page.
