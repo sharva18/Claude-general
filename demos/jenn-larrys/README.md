@@ -56,3 +56,13 @@ https://canva.link/eq7xac3y5bgpr21
 Before printing:
 1. Replace `[Your name] · [phone] · [email]`.
 2. **Replace the QR code.** The one in the design is decorative and doesn't scan. Make a real one, for example with Canva's QR code app, pointing to your hosted demo or contact page.
+
+## Instagram set (Canva)
+- Hero post: https://canva.link/nkgb1vq3qgq6i1y
+- "Before the show" carousel (3 pages): https://canva.link/p5ltbcoysmthhs4. The brand-name fixes on pages 2 and 3 were never saved, so fix them by hand in Canva if you use it.
+- Cake-order post: https://canva.link/x7x0th7ofmsni1z
+
+## Cinematic reel (vidIQ, MiniMax model, 20 s, 9:16, 120 credits)
+Finished video: https://assets.vidiq.com/compositions/34b893ab-0c97-47a9-b5ae-8bc46842d675/zrwv89bcej1hwgll3v3z9sn2.mp4
+
+Five 4-second scenes: soft-serve swirl macro, cone by the river at golden hour, shake pour and cherry drop, brittle snap, friends on the river path at dusk. No music, voiceover or text yet. Add the shop name, a call to action and a track in CapCut before showing it. This is an AI concept, not footage of the real shop.
